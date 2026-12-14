@@ -477,10 +477,15 @@
   /* ===================== JOIN US ===================== */
   .join-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
   .stacked-grid{ display:flex; flex-direction:column; gap:18px; }
-  .member-testimonial{ margin:1rem 0 0; overflow-wrap:anywhere; }
-  .member-testimonial + .member-testimonial{ border-top:1px solid currentColor; padding-top:1rem; }
-  .member-testimonial blockquote{ margin:0; white-space:pre-line; }
-  .member-testimonial figcaption{ margin-top:.5rem; font-size:.86rem; font-weight:600; }
+  .member-testimonial{ margin:1rem 0 0; padding:1rem 1.15rem; background:var(--surface);
+    color:var(--ink); border:1px solid var(--line); border-inline-start:4px solid var(--teal);
+    border-radius:10px; box-shadow:var(--shadow); overflow-wrap:anywhere; }
+  .block.navy .member-testimonial{ border-inline-start-color:var(--rust); }
+  .member-testimonial blockquote{ margin:0; white-space:pre-line; line-height:1.55; }
+  .member-testimonial figcaption{ margin-top:.8rem; font-size:.86rem; }
+  .testimonial-author{ color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:.15em; }
+  .testimonial-role{ display:block; color:var(--muted); }
+  .profile-papers{ margin-top:2rem; }
   .block{ border-radius:14px; padding:22px; }
   .block.navy{ background:var(--navy); color:var(--navy-ink); }
   .block.navy .kicker, .block.navy h3{ color:var(--navy-ink); }
@@ -1248,6 +1253,7 @@ body{overflow-x:clip}
 .map-member-pin::before{content:"";position:absolute;inset:0;background:var(--pin-color);clip-path:path("M 18 48 C 14 41 0 29 0 18 A 18 18 0 0 1 36 18 C 36 29 22 41 18 48 Z")}
 .map-member-pin:focus-visible{outline:3px solid #172e47;outline-offset:3px;border-radius:5px}
 .map-member-pin .avatar{position:absolute;top:3px;left:3px;box-sizing:border-box;width:30px;height:30px;border-radius:50%;border:1px solid #fff;background:var(--pin-color);color:white;font:600 13px sans-serif}
+.map-member-pin .avatar img{object-fit:cover;object-position:50% 34%;transform:scale(1.24);transform-origin:50% 34%}
 .home-popup{color:#243646;font:14px/1.4 system-ui;overflow-wrap:anywhere}
 .home-popup strong{display:block;font:600 20px "Newsreader",serif}
 .home-popup .links{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:6px}
@@ -1603,6 +1609,10 @@ body{overflow-x:clip}
     <div class="profile-page">
       <button class="btn btn-ghost profile-back" id="profile-back">Back to people</button>
       <div id="profile-content"></div>
+      <section class="profile-papers" aria-labelledby="profile-papers-heading">
+        <h3 id="profile-papers-heading">Publications</h3>
+        <div class="pub-list" id="profile-papers"></div>
+      </section>
     </div>
   </section>
 
@@ -1688,7 +1698,7 @@ body{overflow-x:clip}
     <div class="join-grid">
       <div class="block teal">
         <h3>Ongoing</h3>
-        <!-- BEGIN ONGOING TESTIMONIALS --><figure class="member-testimonial"><blockquote>I joined this group as a master’s student and have enjoyed my time here ever since. The research done here is exciting, but more importantly unique with the combination of dry and wet lab work. It is incredible to know that the work we do as computational scientists can be immediately implemented in the same building via collaboration with exceptional experimental scientists. Targeting protein misfolding diseases is also endlessly motivating, as we are trying to solve some of the most important, but also most difficult problems facing the world. More than this, the lab is a welcoming and fun place to work, with a great sense of teamwork and friendship. I have learnt an enormous amount, from constant contact with Professor Vendruscolo who has a wealth of knowledge both on science and life to share with the group, and also from the senior members of the group who are always happy to offer advice and work on cutting edge projects with you. Overall I have found the experience of working in this group phenomenally enjoyable, but more importantly I have grown so much as a scientist and as a person while studying with some of the most amazing people I have ever met.</blockquote><figcaption>Ellis Baker, PhD Student</figcaption></figure><!-- END ONGOING TESTIMONIALS -->
+        <!-- BEGIN ONGOING TESTIMONIALS --><figure class="member-testimonial"><blockquote>I joined this group as a master’s student and have enjoyed my time here ever since. The research done here is exciting, but more importantly unique with the combination of dry and wet lab work. It is incredible to know that the work we do as computational scientists can be immediately implemented in the same building via collaboration with exceptional experimental scientists. Targeting protein misfolding diseases is also endlessly motivating, as we are trying to solve some of the most important, but also most difficult problems facing the world. More than this, the lab is a welcoming and fun place to work, with a great sense of teamwork and friendship. I have learnt an enormous amount, from constant contact with Professor Vendruscolo who has a wealth of knowledge both on science and life to share with the group, and also from the senior members of the group who are always happy to offer advice and work on cutting edge projects with you. Overall I have found the experience of working in this group phenomenally enjoyable, but more importantly I have grown so much as a scientist and as a person while studying with some of the most amazing people I have ever met.</blockquote><figcaption><a class="testimonial-author" href="#member/eb883">Ellis Baker</a><span class="testimonial-role">PhD Student</span></figcaption></figure><!-- END ONGOING TESTIMONIALS -->
       </div>
       <div class="block navy">
         <h3>Alumni</h3>
@@ -1997,7 +2007,7 @@ body{overflow-x:clip}
   function showMemberRoute(){
     const match = location.hash.match(/^#member\/([a-z0-9-]+)$/);
     const card = match && memberCards.get(match[1]);
-    if(!card){ showView('people'); return; }
+    if(!card){ showView(history.state?.fromTestimonials ? 'testimonials' : 'people'); return; }
     const summary = card.querySelector('.person-top').cloneNode(true);
     const label = summary.querySelector('.person-name');
     const title = document.createElement('h2');
@@ -2008,14 +2018,19 @@ body{overflow-x:clip}
     label.replaceWith(title);
     const details = document.getElementById('member-details-' + match[1]);
     profileContent.replaceChildren(summary, details.content.cloneNode(true));
+    renderMemberPublications(match[1]);
+    document.getElementById('profile-back').textContent = history.state?.fromTestimonials
+      ? 'Back to testimonials' : 'Back to people';
     showView('profile');
     title.focus({preventScroll:true});
   }
 
-  memberCards.forEach(card => card.addEventListener('click', event => {
+  document.querySelectorAll('.person-card[data-member], .testimonial-author').forEach(card => card.addEventListener('click', event => {
     if(event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    history.pushState({member:card.dataset.member}, '', card.hash);
+    const fromTestimonials = card.classList.contains('testimonial-author');
+    history.replaceState({...history.state, fromTestimonials}, '');
+    history.pushState({member:card.hash.slice(8), fromTestimonials}, '', card.hash);
     showMemberRoute();
   }));
   document.getElementById('profile-back').addEventListener('click', () => {
@@ -2026,7 +2041,6 @@ body{overflow-x:clip}
   window.addEventListener('hashchange', () => {
     if(location.hash.startsWith('#member/')) showMemberRoute();
   });
-  if(location.hash.startsWith('#member/')) showMemberRoute();
 
   // bright/dark toggle
   const themeToggle = document.getElementById('theme-toggle');
@@ -8235,24 +8249,63 @@ body{overflow-x:clip}
       pubListEl.appendChild(note);
       return;
     }
-    visible.forEach(({ pub, i }) => {
-      const hasAnyAbstract = pub.abstract || pub.summary;
-      const row = document.createElement('div');
-      row.className = 'pub-row';
-      row.innerHTML = '<div class="yr mono">' + pub.year + '</div><div>' +
-        '<div class="ttl"><a href="' + pub.url + '" target="_blank" rel="noopener" class="inline-link">' + pub.title + '</a></div>' +
-        '<div class="meta">' + pub.authors + (pub.venue ? ' · ' + pub.venue : '') + '</div>' +
-        '<div class="pub-row-actions">' +
-          '<button type="button" class="pub-action-btn" data-i="' + i + '"' + (hasAnyAbstract ? '' : ' disabled') + '>Abstract' + (hasAnyAbstract ? '' : ' (not available yet)') + '</button>' +
-        '</div></div>';
-      pubListEl.appendChild(row);
-    });
-    pubListEl.querySelectorAll('.pub-action-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if(btn.disabled) return;
-        openPub(Number(btn.dataset.i));
+    visible.forEach(({ pub, i }) => pubListEl.appendChild(publicationRow(pub, i)));
+  }
+
+  function publicationRow(pub, i){
+    const hasAnyAbstract = pub.abstract || pub.summary;
+    const row = document.createElement('div');
+    row.className = 'pub-row';
+    row.innerHTML = '<div class="yr mono">' + pub.year + '</div><div>' +
+      '<div class="ttl"><a href="' + pub.url + '" target="_blank" rel="noopener" class="inline-link">' + pub.title + '</a></div>' +
+      '<div class="meta">' + pub.authors + (pub.venue ? ' · ' + pub.venue : '') + '</div>' +
+      '<div class="pub-row-actions">' +
+        '<button type="button" class="pub-action-btn" data-i="' + i + '"' + (hasAnyAbstract ? '' : ' disabled') + '>Abstract' + (hasAnyAbstract ? '' : ' (not available yet)') + '</button>' +
+      '</div></div>';
+    row.querySelector('button').addEventListener('click', () => openPub(i));
+    return row;
+  }
+
+  // The catalogue uses family names followed by initials, sometimes omitting middle initials.
+  function nameWords(value){
+    return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+      .replace(/[’']/g, '').match(/[\p{L}]+/gu) || [];
+  }
+
+  function authorMatches(author, memberName){
+    const person = nameWords(memberName);
+    const byline = nameWords(author);
+    if(person.length < 2 || byline.length < 2) return false;
+    if(person.join(' ') === byline.join(' ')) return true;
+    for(let split = 1; split < person.length; split++){
+      const family = person.slice(split).join(' ');
+      const given = person.slice(0, split);
+      if(byline.slice(0, person.length - split).join(' ') !== family) continue;
+      const tail = byline.slice(person.length - split).join('');
+      const initials = given.map(word => word[0]).join('');
+      if(tail === given.join('') || tail === initials || tail === initials[0]) return true;
+      // A profile with one given name may omit middle names included in a citation.
+      if(given.length === 1 && /^[A-Z]{2,4}$/.test(author.trim().split(/\s+/).pop().replace(/[.-]/g,'')) && tail.startsWith(initials)) return true;
+    }
+    return false;
+  }
+
+  function renderMemberPublications(slug){
+    const list = document.getElementById('profile-papers');
+    list.replaceChildren();
+    PUBLICATIONS.forEach((pub, i) => {
+      const authors = (pub.authors || '').split(/[,;]/);
+      const matched = authors.some(author => {
+        const label = author.trim();
+        if(!authorOwners.has(label)){
+          const candidates = memberNames.filter(member => authorMatches(label, member.name));
+          authorOwners.set(label, candidates.length === 1 ? candidates[0].slug : null);
+        }
+        return authorOwners.get(label) === slug;
       });
+      if(matched) list.appendChild(publicationRow(pub, i));
     });
+    if(!list.childElementCount) list.textContent = 'No matching publications in the group list.';
   }
 
   const pubOverlay = document.getElementById('pub-overlay');
@@ -8300,6 +8353,12 @@ body{overflow-x:clip}
   renderTopicGroups();
   renderYearBar();
   renderPubList();
+
+  const authorOwners = new Map();
+  const memberNames = Array.from(memberCards, ([slug, card]) => ({
+    slug, name:card.querySelector('.person-name').textContent
+  }));
+  if(location.hash.startsWith('#member/')) showMemberRoute();
 
   // ---- timeline "landmark publication" links: open on the Publications page itself ----
   function findPubIndexByLink(doiUrl, title){
@@ -8436,6 +8495,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const points = JSON.parse(document.getElementById('hometown-data').textContent);
   let map, pendingReturn, restoreMember;
   document.getElementById('profile-back').addEventListener('click', () => {
+    if (history.state?.fromTestimonials) return;
     const slug = location.hash.slice('#member/'.length);
     pendingReturn = {slug, index:history.state?.mapPoint};
     requestAnimationFrame(displayMap);
