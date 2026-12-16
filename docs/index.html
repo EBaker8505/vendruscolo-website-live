@@ -340,6 +340,10 @@
   .instrument-list li + li{ margin-top:.25rem; }
   .instrument-photo{ display:block; max-width:min(100%,640px); height:auto; margin-block:1rem; border-radius:12px; }
   .software-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:14px; }
+  .equipment-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+  .equipment-row .instrument-list{margin:.65rem 0 0;color:var(--muted);font-size:.86rem;line-height:1.55}
+  .equipment-row li::marker{color:var(--teal-ink)}
+  .equipment-row .instrument-photo{max-width:100%}
   .software-card{
     border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--surface-2);
   }
@@ -1706,34 +1710,57 @@ body{overflow-x:clip}
       <section>
         <h3>Centre for Misfolding Diseases</h3>
         <p>Our group is part of the Centre for Misfolding Diseases (CMD). Trained members of the group can access the following instruments for research on protein misfolding diseases.</p>
-        <ul class="instrument-list">
-          <li>Atomic force microscope</li>
-          <li>Circular dichroism spectrometer (Jasco)</li>
-          <li>Dynamic light scattering instrument (Zetasizer, Malvern Panalytical)</li>
-          <li>Fourier transform infrared spectrometer (Bruker)</li>
-          <li>Microplate readers (CLARIOstar, FLUOstar OPTIMA and OMEGA, BMG Labtech)</li>
-          <li>Quantitative PCR instrument (QuantStudio 3, Applied Biosystems) and thermocyclers (GeneAmp® PCR System 2700, Applied Biosystems)</li>
-          <li>Fast protein liquid chromatography systems (ÄKTA, Cytiva)</li>
-          <li>Gel imager (Nugenius)</li>
-          <li>Dry blotting system (iBlot2, Invitrogen)</li>
-          <li>Low-temperature storage (4 °C and −20 °C)</li>
-          <li>Additional instruments for the analytical biochemistry of proteins and nucleic acids</li>
-        </ul>
+        <div class="software-row equipment-row">
+          <div class="software-card">
+            <h4 class="sw-name">Microscopy and spectroscopy</h4>
+            <ul class="instrument-list"><li>Atomic force microscope</li><li>Circular dichroism spectrometer (Jasco)</li><li>Dynamic light scattering instrument (Zetasizer, Malvern Panalytical)</li><li>Fourier transform infrared spectrometer (Bruker)</li></ul>
+          </div>
+          <div class="software-card">
+            <h4 class="sw-name">Sample analysis and preparation</h4>
+            <ul class="instrument-list"><li>Microplate readers (CLARIOstar, FLUOstar OPTIMA and OMEGA, BMG Labtech)</li><li>Quantitative PCR instrument (QuantStudio 3, Applied Biosystems) and thermocyclers (GeneAmp® PCR System 2700, Applied Biosystems)</li><li>Fast protein liquid chromatography systems (ÄKTA, Cytiva)</li><li>Gel imager (Nugenius)</li><li>Dry blotting system (iBlot2, Invitrogen)</li></ul>
+          </div>
+          <div class="software-card">
+            <h4 class="sw-name">Storage and analytical support</h4>
+            <ul class="instrument-list"><li>Low-temperature storage (4 °C and −20 °C)</li><li>Additional instruments for the analytical biochemistry of proteins and nucleic acids</li></ul>
+          </div>
+        </div>
       </section>
       <section>
         <h3>Vendruscolo Group</h3>
-        <p>We use our own ÄKTA systems (Cytiva), columns and accessories for preparative and analytical protein purification.</p>
-        <!-- BEGIN AKTA PHOTO --><!-- END AKTA PHOTO -->
-        <p>Our ten microplate readers are used to characterise protein aggregation through fluorescence and turbidimetric assays, and for semi- to high-throughput screening of amyloid aggregation inhibitors. For diagnostic research, designated lab members have biosafety approval to work with human tissue extracts for specific diseases.</p>
-        <!-- BEGIN READER PHOTO --><!-- END READER PHOTO -->
+        <div class="software-row equipment-row">
+          <div class="software-card">
+            <h4 class="sw-name">Protein purification</h4>
+            <p>We use our own ÄKTA systems (Cytiva), columns and accessories for preparative and analytical protein purification.</p>
+            <!-- BEGIN AKTA PHOTO --><!-- END AKTA PHOTO -->
+          </div>
+          <div class="software-card">
+            <h4 class="sw-name">Protein aggregation and screening</h4>
+            <p>Our ten microplate readers are used to characterise protein aggregation through fluorescence and turbidimetric assays, and for semi- to high-throughput screening of amyloid aggregation inhibitors. For diagnostic research, designated lab members have biosafety approval to work with human tissue extracts for specific diseases.</p>
+            <!-- BEGIN READER PHOTO --><!-- END READER PHOTO -->
+          </div>
+          <div class="software-card">
+            <h4 class="sw-name">Molecular interactions</h4>
+            <p>We use a Monolith Omni (NanoTemper Technologies) to characterise intermolecular interactions in solution.</p>
+          </div>
+          <div class="software-card">
+            <h4 class="sw-name">Low-temperature storage</h4>
+            <p>The lab has storage at 4 °C, −20 °C and −70 °C, and at −196 °C for mammalian cell lines.</p>
+          </div>
+        </div>
         <!-- Pending Michele's confirmation: the group has a setup for C. elegans research, used in Heller et al. (2020), Perni et al. (2021) and Dada et al. (2024). -->
-        <p>We use a Monolith Omni (NanoTemper Technologies) to characterise intermolecular interactions in solution.</p>
-        <p>The lab has storage at 4 °C, −20 °C and −70 °C, and at −196 °C for mammalian cell lines.</p>
       </section>
       <section>
         <h3>Shared facilities</h3>
-        <p>The Chemistry of Health building houses the <a class="inline-link" href="https://coh.ch.cam.ac.uk/mpacc" target="_blank" rel="noopener">Molecular Production and Characterisation Centre (MPACC)</a>. Membership gives users access to facilities for recombinant protein production, spectroscopic protein characterisation, mammalian tissue culture (including iPSCs), confocal and high-content imaging, and the study of biomolecular interactions. A membership fee applies.</p>
-        <p>Trained users also have access to the Chemistry Department’s <a class="inline-link" href="https://mass-spectrometry.ch.cam.ac.uk/" target="_blank" rel="noopener">mass spectrometry</a> and <a class="inline-link" href="https://electron-microscopy.ch.cam.ac.uk/" target="_blank" rel="noopener">electron microscopy</a> facilities and the Biochemistry Department’s <a class="inline-link" href="https://facilities.bioc.cam.ac.uk/biophysics" target="_blank" rel="noopener">biophysics facility</a>.</p>
+        <div class="software-row equipment-row">
+          <div class="software-card">
+            <h4 class="sw-name">Chemistry of Health</h4>
+            <p>The Chemistry of Health building houses the <a class="inline-link" href="https://coh.ch.cam.ac.uk/mpacc" target="_blank" rel="noopener">Molecular Production and Characterisation Centre (MPACC)</a>. Membership gives users access to facilities for recombinant protein production, spectroscopic protein characterisation, mammalian tissue culture (including iPSCs), confocal and high-content imaging, and the study of biomolecular interactions. A membership fee applies.</p>
+          </div>
+          <div class="software-card">
+            <h4 class="sw-name">Department facilities</h4>
+            <p>Trained users also have access to the Chemistry Department’s <a class="inline-link" href="https://mass-spectrometry.ch.cam.ac.uk/" target="_blank" rel="noopener">mass spectrometry</a> and <a class="inline-link" href="https://electron-microscopy.ch.cam.ac.uk/" target="_blank" rel="noopener">electron microscopy</a> facilities and the Biochemistry Department’s <a class="inline-link" href="https://facilities.bioc.cam.ac.uk/biophysics" target="_blank" rel="noopener">biophysics facility</a>.</p>
+          </div>
+        </div>
       </section>
     </div>
     <div class="resource-panel" role="tabpanel" id="lab-software" tabindex="0" aria-labelledby="software-tab" hidden>
@@ -1948,7 +1975,7 @@ body{overflow-x:clip}
     <a href="https://www.ch.cam.ac.uk" target="_blank" rel="noopener">University of Cambridge<br>Yusuf Hamied Dept. of Chemistry</a>
     <a href="https://www.cmd.ch.cam.ac.uk" target="_blank" rel="noopener">Centre for Misfolding Diseases</a>
   </div>
-  <div class="developer-credit"><strong>Developed by</strong>[Name] &amp; [Name]</div>
+  <div class="developer-credit"><strong>Developed by</strong>Andreu Boix <b>Pagès</b>, Ellis Baker, Vaidehi Roy Chowdhury</div>
 </footer>
 
 <script>
@@ -2180,6 +2207,40 @@ body{overflow-x:clip}
       "Machine learning / AI",
       "Antibody & protein design",
       "Drug discovery & small molecules"
+    ],
+    "authorNames": [
+      [
+        "Laila I",
+        "Sakhnini"
+      ],
+      [
+        "Ludovica",
+        "Beltrame"
+      ],
+      [
+        "Simone",
+        "Fulle"
+      ],
+      [
+        "Pietro",
+        "Sormanni"
+      ],
+      [
+        "Anette",
+        "Henriksen"
+      ],
+      [
+        "Nikolai",
+        "Lorenzen"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ],
+      [
+        "Daniele",
+        "Granata"
+      ]
     ]
   },
   {
@@ -2228,6 +2289,104 @@ body{overflow-x:clip}
       "Machine learning / AI",
       "Chaperones & quality control",
       "Drug discovery & small molecules"
+    ],
+    "authorNames": [
+      [
+        "Kimon",
+        "Stamatelopoulos"
+      ],
+      [
+        "Georgios",
+        "Georgiopoulos"
+      ],
+      [
+        "Alberto",
+        "Aimo"
+      ],
+      [
+        "Evmorfia",
+        "Aivalioti"
+      ],
+      [
+        "Karen Carolyn",
+        "Bauer"
+      ],
+      [
+        "Simon",
+        "Tual-Chalot"
+      ],
+      [
+        "Simon",
+        "Kraler"
+      ],
+      [
+        "Dimitrios",
+        "Bampatsias"
+      ],
+      [
+        "Mario",
+        "Nuvolone"
+      ],
+      [
+        "Mahmoud",
+        "Abdellatif"
+      ],
+      [
+        "Dimitrios",
+        "Delialis"
+      ],
+      [
+        "Christoph",
+        "Laske"
+      ],
+      [
+        "Alexandros",
+        "Briasoulis"
+      ],
+      [
+        "Charalambos",
+        "Vlachopoulos"
+      ],
+      [
+        "Nektarios",
+        "Tavernarakis"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ],
+      [
+        "Michele",
+        "Emdin"
+      ],
+      [
+        "Thorsten",
+        "Hoppe"
+      ],
+      [
+        "Ioannis",
+        "Trougakos"
+      ],
+      [
+        "Giovanni",
+        "Palladini"
+      ],
+      [
+        "Efstathios",
+        "Kastritis"
+      ],
+      [
+        "Mathew S",
+        "Maurer"
+      ],
+      [
+        "Marianna",
+        "Fontana"
+      ],
+      [
+        "Konstantinos",
+        "Stellos"
+      ]
     ]
   },
   {
@@ -2242,6 +2401,124 @@ body{overflow-x:clip}
     "topics": [
       "NMR & structural ensembles",
       "Intrinsically disordered proteins"
+    ],
+    "authorNames": [
+      [
+        "Alexander Miguel",
+        "Monzon"
+      ],
+      [
+        "Hamidreza",
+        "Ghafouri"
+      ],
+      [
+        "Ximena Aixa",
+        "Castro"
+      ],
+      [
+        "Sina",
+        "Khezrian"
+      ],
+      [
+        "Maria Cristina",
+        "Aspromonte"
+      ],
+      [
+        "Kavita",
+        "Singla"
+      ],
+      [
+        "Shrishti",
+        "Barethiya"
+      ],
+      [
+        "Pau",
+        "Bernadó"
+      ],
+      [
+        "Massimiliano",
+        "Bonomi"
+      ],
+      [
+        "Jianhan",
+        "Chen"
+      ],
+      [
+        "Tiago",
+        "Cordeiro"
+      ],
+      [
+        "Juan",
+        "Cortés"
+      ],
+      [
+        "Stefano",
+        "De Castro"
+      ],
+      [
+        "Ryan",
+        "Emenecker"
+      ],
+      [
+        "Michael",
+        "Feig"
+      ],
+      [
+        "Julie D",
+        "Forman-Kay"
+      ],
+      [
+        "Teresa",
+        "Head-Gordon"
+      ],
+      [
+        "Alex",
+        "Holehouse"
+      ],
+      [
+        "Giacomo",
+        "Janson"
+      ],
+      [
+        "Kresten",
+        "Lindorff-Larsen"
+      ],
+      [
+        "Zi Hao",
+        "Liu"
+      ],
+      [
+        "Sonia",
+        "Longhi"
+      ],
+      [
+        "Matyas",
+        "Pajkos"
+      ],
+      [
+        "Paul",
+        "Robustelli"
+      ],
+      [
+        "Santiago",
+        "Rodriguez"
+      ],
+      [
+        "Vincent",
+        "Schnapka"
+      ],
+      [
+        "Nathalie",
+        "Sibille"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ],
+      [
+        "Silvio C E",
+        "Tosatto"
+      ]
     ]
   },
   {
@@ -2302,6 +2579,52 @@ body{overflow-x:clip}
       "Amyloid beta",
       "Tau",
       "Transcriptomics & omics"
+    ],
+    "authorNames": [
+      [
+        "Alicia González",
+        "Díaz"
+      ],
+      [
+        "Andrea",
+        "Possenti"
+      ],
+      [
+        "Gustavo Antonio",
+        "Urrutia"
+      ],
+      [
+        "Yuqi",
+        "Bian"
+      ],
+      [
+        "Shekhar",
+        "Kedia"
+      ],
+      [
+        "Dorothea",
+        "Boeken"
+      ],
+      [
+        "Christine",
+        "Lim"
+      ],
+      [
+        "Danilo",
+        "Licastro"
+      ],
+      [
+        "Benedetta",
+        "Mannini"
+      ],
+      [
+        "David",
+        "Klenerman"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ]
     ]
   },
   {
@@ -2343,6 +2666,44 @@ body{overflow-x:clip}
     "url": "https://doi.org/10.1021/acs.jmedchem.6c01682",
     "topics": [
       "Drug discovery & small molecules"
+    ],
+    "authorNames": [
+      [
+        "Silvia",
+        "Errico"
+      ],
+      [
+        "Alessandra",
+        "Bigi"
+      ],
+      [
+        "Giulia",
+        "Fani"
+      ],
+      [
+        "Monica",
+        "Ambrosino"
+      ],
+      [
+        "Erwan",
+        "Galmiche"
+      ],
+      [
+        "Francesco",
+        "Bemporad"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ],
+      [
+        "Benedetta",
+        "Mannini"
+      ],
+      [
+        "Fabrizio",
+        "Chiti"
+      ]
     ]
   },
   {
@@ -2373,6 +2734,60 @@ body{overflow-x:clip}
       "NMR & structural ensembles",
       "Chemical kinetics of aggregation",
       "Solubility & aggregation prediction"
+    ],
+    "authorNames": [
+      [
+        "Alexander",
+        "Röntgen"
+      ],
+      [
+        "Giuliana",
+        "Fusco"
+      ],
+      [
+        "Jonathan",
+        "Breiter"
+      ],
+      [
+        "Joseph",
+        "Beckwith"
+      ],
+      [
+        "Joanne",
+        "Lachica"
+      ],
+      [
+        "Christina",
+        "Toomey"
+      ],
+      [
+        "Jaijeet",
+        "Singh"
+      ],
+      [
+        "Oxana",
+        "Klementieva"
+      ],
+      [
+        "Sonia",
+        "Gandhi"
+      ],
+      [
+        "Steven",
+        "Lee"
+      ],
+      [
+        "Alfonso De",
+        "Simone"
+      ],
+      [
+        "Zenon",
+        "Toprakcioglu"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ]
     ]
   },
   {
@@ -2415,6 +2830,44 @@ body{overflow-x:clip}
       "Tau",
       "Phase separation & condensates",
       "Chemical kinetics of aggregation"
+    ],
+    "authorNames": [
+      [
+        "Zexiang",
+        "Han"
+      ],
+      [
+        "Peifeng",
+        "Xu"
+      ],
+      [
+        "Yangteng",
+        "Ou"
+      ],
+      [
+        "Daoyuan",
+        "Qian"
+      ],
+      [
+        "Zhenting",
+        "Xiao"
+      ],
+      [
+        "Yuxiang",
+        "Wu"
+      ],
+      [
+        "Alessia",
+        "Santambrogio"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ],
+      [
+        "Tuomas",
+        "Knowles"
+      ]
     ]
   },
   {
@@ -2663,7 +3116,48 @@ body{overflow-x:clip}
     "year": 2026,
     "title": "OmniBind: Proteome-Wide Promiscuity Predictions for Early-Stage Drug Screening",
     "authors": "Hanke J, Pujalte Ojeda S, Cheong RW, Glasstetter LM, Baker E, Lam H, Brezinova M, Louet A, Zhang S, Vendruscolo M",
-    "authorNames": [["Josef", "Hanke"], ["Sebastian", "Pujalte Ojeda"], ["Ruoh Wen", "Cheong"], ["Logan M.", "Glasstetter"], ["Ellis", "Baker"], ["Hilbert", "Lam"], ["Michaela", "Brezinova"], ["Adelie", "Louet"], ["Shengyu", "Zhang"], ["Michele", "Vendruscolo"]],
+    "authorNames": [
+      [
+        "Josef",
+        "Hanke"
+      ],
+      [
+        "Sebastian",
+        "Pujalte Ojeda"
+      ],
+      [
+        "Ruoh Wen",
+        "Cheong"
+      ],
+      [
+        "Logan M.",
+        "Glasstetter"
+      ],
+      [
+        "Ellis",
+        "Baker"
+      ],
+      [
+        "Hilbert",
+        "Lam"
+      ],
+      [
+        "Michaela",
+        "Brezinova"
+      ],
+      [
+        "Adelie",
+        "Louet"
+      ],
+      [
+        "Shengyu",
+        "Zhang"
+      ],
+      [
+        "Michele",
+        "Vendruscolo"
+      ]
+    ],
     "venue": "bioRxiv",
     "abstract": "Off-target binding remains a leading cause of drug attrition, yet no method exists for rapidly quantifying small-molecule promiscuity across the human proteome. Here, we define promiscuity as the mean predicted binding affinity over 15,405 human proteins and derive a specificity score combining target affinity with this proteome-wide distribution. To make this assessment tractable at scale, we introduce OmniBind, a message-passing neural network that predicts promiscuity directly from a SMILES string at about a thousand compounds per second, several orders of magnitude faster than proteome-wide profiling. OmniBind promiscuity scores correlate with experimental binding data near assay reproducibility limits. Ranking candidates by specificity rather than affinity alone improves enrichment of approved drugs across all thresholds tested, an advantage robust to the choice of affinity predictor. OmniBind fills an unoccupied niche in the early-stage screening landscape as a fast, proteome-scale complement to traditional safety panels, with accuracy that will scale as the underlying affinity predictors continue to improve.",
     "summary": "OmniBind predicts a drug candidate's off-target promiscuity across all ~15,405 human proteins directly from its SMILES string at about a thousand compounds per second, giving early-stage screening a fast, proteome-scale complement to traditional safety panels.",
